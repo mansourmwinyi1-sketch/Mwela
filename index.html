@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shule ya Tumekuja</title>
+  <style>
+    /* Palette ya rangi */
+    :root {
+      --primary: #2e8b57;    /* sea green */
+      --secondary: #ff7f50;  /* coral */
+      --accent: #ffd700;     /* gold */
+      --light: #f4f4f4;
+      --dark: #222;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 1.5rem;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      color: white;
+      font-size: 1.3rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.4rem 0.6rem;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background: var(--secondary);
+    }
+
+    /* Hero section */
+    .hero {
+      background: url("https://source.unsplash.com/1600x600/?school,africa") center/cover no-repeat;
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+    }
+
+    .hero h1 {
+      color: white;
+      font-size: 2.8rem;
+      z-index: 2;
+      text-align: center;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    }
+
+    /* Sections */
+    section {
+      padding: 2.5rem 1.5rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .about {
+      background: var(--secondary);
+      color: white;
+      border-radius: 8px;
+      margin-top: -40px;
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 6px;
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">Tumekuja</div>
+    <ul>
+      <li><a href="#about">Kuhusu</a></li>
+      <li><a href="#gallery">Picha</a></li>
+      <li><a href="#contact">Mawasiliano</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Karibu Shule ya Tumekuja</h1>
+  </div>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <h2>Kuhusu Shule Yetu</h2>
+    <p>
+      Shule ya Tumekuja ni taasisi inayolenga kumpa mwanafunzi maarifa, mwenendo na ujasiriamali kwa mazingira ya kipekee ya kijamii na kiteknolojia. Tuko imara kukuza viongozi wa kesho.
+    </p>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <h2 style="text-align:center; margin-bottom:1rem;">Picha za Shule na Wanafunzi</h2>
+    <div class="gallery">
+      <img src="https://source.unsplash.com/600x400/?students,africa" alt="Wanafunzi">
+      <img src="https://source.unsplash.com/600x400/?classroom" alt="Darasa">
+      <img src="https://source.unsplash.com/600x400/?school,playground" alt="Uwanja">
+      <img src="https://source.unsplash.com/600x400/?teacher,lesson" alt="Mwalimu">
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Mawasiliano</h2>
+    <p>Barua pepe: info@tumekuja.sc.tz | Simu: +255 712 345 678</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; <span id="yr"></span> Shule ya Tumekuja. Haki zote zimehifadhiwa.
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
